@@ -277,11 +277,7 @@
     background: var(--white);
     margin: 0;
     padding: 2.5rem 1.5rem;
-    border-radius: 24px 24px 0 0;
-    margin-top: -20px;
     position: relative;
-    z-index: 1;
-    box-shadow: 0 -6px 32px rgba(0,0,0,0.10);
   }
 
   .section-label {
@@ -433,6 +429,37 @@
     color: var(--text-light);
     margin-top: 10px;
     justify-content: center;
+  }
+
+  /* ── PROJETO ── */
+  /* Primeiro cartão branco, sobrepondo o fim do hero verde */
+  .project-section {
+    background: var(--white);
+    padding: 2.5rem 1.5rem 0.5rem;
+    border-radius: 24px 24px 0 0;
+    margin-top: -20px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 -6px 32px rgba(0,0,0,0.10);
+  }
+
+  .project-figure {
+    margin-top: 1.5rem;
+  }
+
+  .project-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 28px rgba(13,74,53,0.18);
+  }
+
+  .project-figure figcaption {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 10px;
+    font-weight: 300;
   }
 
   /* ── FEATURES ── */
@@ -753,6 +780,7 @@
 
     /* Seções: bg ocupa 100%, conteúdo recua para ficar em ~1080px */
     .form-section,
+    .project-section,
     .features-section,
     .audience-section,
     .map-section,
@@ -761,8 +789,8 @@
       padding-right: max(2rem, calc((100% - 1080px) / 2));
     }
 
-    /* Form sobrepõe o hero com mais profundidade no desktop */
-    .form-section {
+    /* A imagem do prédio sobrepõe o hero com mais profundidade no desktop */
+    .project-section {
       margin-top: -200px;
       padding-top: 5rem;
     }
@@ -823,6 +851,16 @@
     </div>
   </div>
   <div class="scroll-hint">Role para saber mais</div>
+</section>
+
+<!-- PROJETO -->
+<section class="project-section" id="projeto">
+  <div class="section-label">O empreendimento</div>
+  <h2 class="section-title">Veja como vai ficar</h2>
+  <figure class="project-figure">
+    <img src="predio-projecao.jpg" alt="Projeção da fachada do Bom Retiro Park: prédio de três andares com sacadas de vidro e iluminação quente" width="1448" height="1086" decoding="async" fetchpriority="high">
+    <figcaption>Imagem ilustrativa · projeção do prédio</figcaption>
+  </figure>
 </section>
 
 <!-- FORM -->
@@ -1327,7 +1365,10 @@ function enviarWhats() {
   "url": "https://bomretiropark.com.br",
   "telephone": "+55-47-98832-8626",
   "logo": "https://bomretiropark.com.br/favicon.svg",
-  "image": "https://bomretiropark.com.br/og.jpg",
+  "image": [
+    "https://bomretiropark.com.br/predio-projecao.jpg",
+    "https://bomretiropark.com.br/og.jpg"
+  ],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Rua Pio XII, 87",
